@@ -1,0 +1,74 @@
+{
+  "electrical_systems": [
+    {
+      "id": 1763582600103,
+      "created_at": "2025-11-19T20:03:20.103Z",
+      "power_kw": 50,
+      "voltage_v": 220,
+      "current_a": 25,
+      "years_of_use": 20,
+      "useful_life_years": 20,
+      "criticality_level": "Alta",
+      "criticality_score": 100,
+      "useful_life_percentage": 100,
+      "failure_probability": 59.16666666666667,
+      "recommendation": "Monitoreo regular. El sistema está dentro de parámetros aceptables, pero se recomienda verificar el estado físico de los conductores y las condiciones ambientales."
+    },
+    {
+      "id": 1763581954155,
+      "created_at": "2025-11-19T19:52:34.155Z",
+      "power_kw": 21,
+      "voltage_v": 220,
+      "current_a": 14,
+      "years_of_use": 13,
+      "useful_life_years": 20,
+      "criticality_level": "Alta",
+      "criticality_score": 95,
+      "useful_life_percentage": 65,
+      "failure_probability": 54.233333333333334,
+      "recommendation": "Monitoreo regular. El sistema está dentro de parámetros aceptables, pero se recomienda verificar el estado físico de los conductores y las condiciones ambientales."
+    },
+    {
+      "id": 1763581476685,
+      "created_at": "2025-11-19T19:44:36.685Z",
+      "power_kw": 50,
+      "voltage_v": 220,
+      "current_a": 25,
+      "years_of_use": 12,
+      "useful_life_years": 20,
+      "criticality_level": "Alta",
+      "criticality_score": 95,
+      "useful_life_percentage": 60,
+      "failure_probability": 96.66666666666667,
+      "recommendation": "⚠️ Muy alto riesgo. Revisión inmediata recomendada."
+    },
+    {
+      "id": 1763581454091,
+      "created_at": "2025-11-19T19:44:14.091Z",
+      "power_kw": 50,
+      "voltage_v": 220,
+      "current_a": 25,
+      "years_of_use": 14,
+      "useful_life_years": 20,
+      "criticality_level": "Alta",
+      "criticality_score": 95,
+      "useful_life_percentage": 70,
+      "failure_probability": null,
+      "recommendation": null
+    },
+    {
+      "id": 1763581435924,
+      "created_at": "2025-11-19T19:43:55.924Z",
+      "power_kw": 12,
+      "voltage_v": 229,
+      "current_a": 21,
+      "years_of_use": 10,
+      "useful_life_years": 20,
+      "criticality_level": "Alta",
+      "criticality_score": 100,
+      "useful_life_percentage": 50,
+      "failure_probability": null,
+      "recommendation": null
+    }
+  ]
+}
