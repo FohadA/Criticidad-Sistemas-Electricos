@@ -1,64 +1,43 @@
-import { useState } from 'react';
-import { Zap } from 'lucide-react';
-import { CriticalityCalculation } from './components/CriticalityCalculation';
-import { MachineLearning } from './components/MachineLearning';
+// src/App.tsx
+import { useState } from "react";
+import { Zap, Home, Brain, Calculator } from "lucide-react";
+import { HomeConfig } from "./utils/types";
+import { MachineLearning } from "./components/MachineLearning";
+import { CriticalityCalculation } from "./components/CriticalityCalculation";
+import { HomeMonitoring } from "./components/HomeEnergyAnalysis";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'calculation' | 'ml'>('calculation');
-  const [refreshTrigger, setRefreshTrigger] = useState(0);
-
-  const handleSystemSaved = () => {
-    setRefreshTrigger((prev) => prev + 1);
-  };
-
+  const [tab, setTab] = useState<'home' | 'ml' | 'calc'>('home');
+  const [config, setConfig] = useState<HomeConfig>({ circuits: [] });
+  console.log("Configuración actual:", config);
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      <div className="container mx-auto px-4 py-8">
-        <header className="text-center mb-8">
-          <div className="flex items-center justify-center mb-4">
-            <Zap className="w-12 h-12 text-blue-600 mr-3" />
-            <h1 className="text-4xl font-bold text-gray-800">
-              Análisis de Criticidad de Sistemas Eléctricos
-            </h1>
-          </div>
-          <p className="text-gray-600">
-            Evalúa la criticidad y predice fallas en sistemas eléctricos de baja tensión
-          </p>
-        </header>
-
-        <div className="flex justify-center mb-6">
-          <div className="bg-white rounded-lg shadow p-1 inline-flex">
-            <button
-              onClick={() => setActiveTab('calculation')}
-              className={`px-6 py-2 rounded-md font-medium transition-colors ${
-                activeTab === 'calculation'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-600 hover:text-gray-800'
-              }`}
-            >
-              Cálculo de Criticidad
-            </button>
-
-            <button
-              onClick={() => setActiveTab('ml')}
-              className={`px-6 py-2 rounded-md font-medium transition-colors ${
-                activeTab === 'ml'
-                  ? 'bg-green-600 text-white'
-                  : 'text-gray-600 hover:text-gray-800'
-              }`}
-            >
-              Aprendizaje Automático
-            </button>
-          </div>
+    <div className="min-h-screen bg-slate-50 text-slate-800 pb-10">
+      {/* HEADER */}
+      <div className="bg-white shadow mb-6">
+        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+           <div className="flex items-center gap-2">
+              <Zap className="text-blue-600" size={32} />
+              <h1 className="text-xl font-bold">Análisis Eléctrico & Predicción</h1>
+           </div>
+           <div className="flex bg-slate-100 p-1 rounded-lg">
+              <button onClick={() => setTab('home')} className={`px-4 py-2 rounded flex gap-2 ${tab==='home'?'bg-white shadow text-blue-600':''}`}>
+                 <Home size={18}/> Circuitos
+              </button>
+              <button onClick={() => setTab('ml')} className={`px-4 py-2 rounded flex gap-2 ${tab==='ml'?'bg-white shadow text-purple-600':''}`}>
+                 <Brain size={18}/> Simulador IA
+              </button>
+              {/* <button onClick={() => setTab('calc')} className={`px-4 py-2 rounded flex gap-2 ${tab==='calc'?'bg-white shadow text-green-600':''}`}>
+                 <Calculator size={18}/> Manual
+              </button> */}
+           </div>
         </div>
+      </div>
 
-        <div className="max-w-5xl mx-auto">
-          {activeTab === 'calculation' ? (
-            <CriticalityCalculation onSystemSaved={handleSystemSaved} />
-          ) : (
-            <MachineLearning refreshTrigger={refreshTrigger} />
-          )}
-        </div>
+      {/* CONTENIDO */}
+      <div className="container mx-auto px-4 max-w-5xl">
+         {tab === 'home' && <HomeMonitoring config={config} setConfig={setConfig} />}
+         {tab === 'ml' && <MachineLearning circuits={config.circuits} />}
+         {/* {tab === 'calc' && <CriticalityCalculation />} */}
       </div>
     </div>
   );
